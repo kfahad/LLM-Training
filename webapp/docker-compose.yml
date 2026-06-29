@@ -1,0 +1,65 @@
+name: llm-course-app
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-llmcourse}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-llmcourse}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [appnet]
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-llmcourse}
+      RUNNER_URL: http://runner:8001
+      CONTENT_DIR: /content
+      # Set APP_PASSWORD (in .env) to require login; empty = open (local default).
+      APP_PASSWORD: ${APP_PASSWORD:-}
+      APP_SECRET: ${APP_SECRET:-dev-insecure-secret-change-me}
+    volumes:
+      # Mount the existing course content read-only; the backend seeds Postgres from it.
+      - ../docs:/content/docs:ro
+      - ../practice:/content/practice:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    networks: [appnet, runnernet]
+
+  runner:
+    build: ./runner
+    # Hardening for a local single-user sandbox: no internet, non-root, capped resources.
+    networks: [runnernet]      # runnernet is internal:true -> no outbound network
+    mem_limit: 768m            # real-memory cap (cgroup) for executed snippets
+    cpus: 1.0
+    pids_limit: 128
+    read_only: false
+    security_opt:
+      - no-new-privileges:true
+
+  frontend:
+    build: ./frontend
+    # nginx serves the static React build and proxies /api -> backend.
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    networks: [appnet]
+
+volumes:
+  pgdata:
+
+networks:
+  appnet:
+  runnernet:
+    internal: true   # containers here cannot reach the internet

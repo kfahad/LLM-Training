@@ -1,0 +1,12 @@
+# Phase 0 — Foundations — Practice
+
+One exercise per sub-topic. Read the linked doc, then implement the stub. Run with the project venv, e.g. `\.venv\Scripts\python.exe practice/phase-0/cosine_warmup.py`.
+
+| Exercise | Goal | Done when |
+|---|---|---|
+| [`cosine_warmup.py`](cosine_warmup.py) · [doc](../../docs/phase-0/05-cosine-similarity.md) | A quick warm-up to cement cosine similarity by ranking vectors — separate from Checkpoint 0. | The printed ranking matches a similarity you worked out by hand for at least the top vector (pick one vector to point nearly the same direction as the query so the answer is obvious). |
+| [`dataframe_stats.py`](dataframe_stats.py) · [doc](../../docs/phase-0/01-python-for-ml.md) | Touch all three libraries in one go — build a DataFrame, compute stats, and save a chart. | The script prints the mean and max, the `normalized` column lands in [0, 1] with at least one 0 and one 1, and a PNG bar chart file actually exists on disk after running. |
+| [`gradient_descent.py`](gradient_descent.py) · [doc](../../docs/phase-0/04-calculus-and-gradients.md) | Run gradient descent by hand on a function you can check, and feel what the learning rate does. | With a sensible learning rate (e.g. 0.1) `x` converges near 0 and the loss curve decays toward 0 — and you can show that a too-large rate (e.g. 1.1) makes `x` blow up / the loss diverge. |
+| [`hello_env.py`](hello_env.py) · [doc](../../docs/phase-0/00-environment-setup.md) | Prove your environment and secrets are wired up — without ever leaking a key. | It runs, shows your venv path and Python 3.13, reports set/not-set for all three keys, and a careful scan of the output reveals zero actual key characters. |
+| [`linalg_from_scratch.py`](linalg_from_scratch.py) · [doc](../../docs/phase-0/02-linear-algebra.md) | Rebuild the core linear-algebra operations from scratch so you truly know what numpy is doing. | All asserts pass for at least two different input pairs, including a non-symmetric matrix so a transpose bug in `matmul2x2` would be caught. |
+| [`softmax_sampling.py`](softmax_sampling.py) · [doc](../../docs/phase-0/03-probability.md) | See for yourself that softmax + sampling really produces the distribution it claims — and watch temperature reshape it. | Empirical frequencies match the theoretical probabilities within ~0.01, and your plots clearly show `T=0.5` is sharper (more peaked) than `T=2` (flatter). |

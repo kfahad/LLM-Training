@@ -1,0 +1,15 @@
+# Phase 0 — Foundations
+# Core scientific Python stack for the LLM & RAG course.
+# Install:  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+numpy
+pandas
+matplotlib
+jupyter
+
+# Convenience: load secrets from .env
+python-dotenv
+
+# Docs site builder (build_docs.py -> docs/index.html)
+markdown
+pygments

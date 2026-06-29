@@ -1,0 +1,10 @@
+# Phase 7 — Production & LLMOps — Practice
+
+One exercise per sub-topic. Read the linked doc, then implement the stub. Run with the project venv, e.g. `\.venv\Scripts\python.exe practice/phase-7/caching.py`.
+
+| Exercise | Goal | Done when |
+|---|---|---|
+| [`caching.py`](caching.py) · [doc](../../docs/phase-7/01-optimization-and-caching.md) | Build an exact-match cache and a semantic cache in front of a mock LLM call, then measure the hit rate. | Near-duplicate queries score a semantic-cache hit, unrelated queries miss, and the printed hit rate matches what you'd expect by hand. Hint: a cheap offline embedding is a bag-of-words or character-trigram vector — no external model needed; cosine = dot product over the product of norms. |
+| [`guardrails.py`](guardrails.py) · [doc](../../docs/phase-7/03-safety-and-guardrails.md) | Write an input guardrail that flags prompt injection and a Pydantic output validator that enforces a schema. | Every injection attempt is flagged, benign inputs pass cleanly, and malformed or schema-violating output is rejected rather than silently accepted. Hint: lowercase before substring matching; use `Model.model_validate_json(raw)` inside a `try/except ValidationError`. |
+| [`observability.py`](observability.py) · [doc](../../docs/phase-7/02-observability.md) | Add structured logging to a mock request handler, then summarize the logs into latency and cost stats. | The `.jsonl` keeps growing across multiple runs (append, not overwrite), and the summarizer computes p50/p95 latency and total cost over all logged requests. Hint: one JSON object per line via `json.dumps(record)` + `"\n"`; for p95 sort the latencies and index at `int(0.95 * len(values))`. |
+| [`serving_api.py`](serving_api.py) · [doc](../../docs/phase-7/00-serving.md) | Put a function behind an HTTP API with both a JSON endpoint and a streaming endpoint. | `POST /chat` returns valid JSON for a question, and hitting the streaming endpoint visibly delivers the response in chunks rather than all at once. Hint: `pip install fastapi uvicorn`; the streaming handler returns `StreamingResponse(gen(), media_type="text/event-stream")`. |
